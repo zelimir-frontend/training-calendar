@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Workout data is read and written from the browser with the Supabase client under RLS (`src/lib/workouts.ts`); only work that needs the service role, such as account deletion, goes in a server function. Why: RLS already scopes every row to its owner.
+- A workout and its exercises are saved through the `create_workout` database function, never as separate inserts. Why: one transaction, so no half-saved workouts.
+- Signed-in pages live under `src/routes/_authenticated/`; the gate redirects to `/account`, which is the sign-in page. Why: the spec has no separate auth page.
+- `src/hooks/use-auth.tsx` holds the only `onAuthStateChange` listener; components read `useAuth()`. Why: a second listener thrashes the router and cache.
+- Bootstrap is imported partial by partial in `src/styles/bootstrap.scss` (currently spinners only), never as the full bundle. Why: its base styles conflict with Tailwind.
+- Loading states use `Spinner` / `LoadingBlock` from `src/components/spinner.tsx` (Bootstrap's spinner).

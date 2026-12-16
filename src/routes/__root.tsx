@@ -139,7 +139,7 @@ function RootComponent() {
           <AppNav />
           <Outlet />
         </div>
-        <Toaster theme="dark" position="top-center" />
+        <Toaster theme="dark" position="bottom-right" />
       </AuthProvider>
     </QueryClientProvider>
   );
