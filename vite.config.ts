@@ -15,4 +15,15 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    css: {
+      preprocessorOptions: {
+        // Bootstrap's Sass still uses @import and legacy colour functions.
+        scss: {
+          quietDeps: true,
+          silenceDeprecations: ["import", "global-builtin", "color-functions", "if-function"],
+        },
+      },
+    },
+  },
 });

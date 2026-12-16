@@ -1,0 +1,8 @@
+// Only the Bootstrap pieces this app uses. Importing the full bundle would
+// reset base styles and fight with Tailwind, so add partials here one by one.
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/spinners";
