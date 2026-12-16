@@ -14,13 +14,104 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      workout_exercises: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          position: number
+          reps: number
+          sets: number
+          user_id: string
+          weight: number
+          workout_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          position?: number
+          reps: number
+          sets: number
+          user_id?: string
+          weight?: number
+          workout_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          position?: number
+          reps?: number
+          sets?: number
+          user_id?: string
+          weight?: number
+          workout_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workout_exercises_workout_id_fkey"
+            columns: ["workout_id"]
+            isOneToOne: false
+            referencedRelation: "workouts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      workouts: {
+        Row: {
+          category: string
+          created_at: string
+          duration_minutes: number
+          id: string
+          notes: string
+          title: string
+          updated_at: string
+          user_id: string
+          workout_date: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          duration_minutes: number
+          id?: string
+          notes?: string
+          title: string
+          updated_at?: string
+          user_id?: string
+          workout_date?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          duration_minutes?: number
+          id?: string
+          notes?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+          workout_date?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_workout: {
+        Args: {
+          p_category: string
+          p_duration_minutes: number
+          p_exercises: Json
+          p_notes: string
+          p_title: string
+          p_workout_date: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never
