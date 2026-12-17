@@ -1,7 +1,6 @@
 # Workout Calendar
 
-Create a new project with Supabase Database.
-Build a clean, functional React MVP web application named "Training Calendar" for personal workout tracking, connected to Supabase for authentication and database persistence.
+Simply a clean, functional React MVP web application named "Training Calendar" for personal workout tracking, connected to Supabase for authentication and database persistence.
 
 Purpose and Target Users:
 - The app helps individual users log workouts, review saved workout sessions, inspect full details of any selected workout, and manage their account
